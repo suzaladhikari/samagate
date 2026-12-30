@@ -25,8 +25,9 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // Handling the health
-func helloHandler(w http.ResponseWriter, r *http.Request) {
-
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+	// Here since we donot have any thing that is running, we are just simply saying
+	w.header().Set("Content-Type", "application/json")
 }
 
 func main() {
