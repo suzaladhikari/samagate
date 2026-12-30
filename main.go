@@ -27,12 +27,22 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 // Handling the health
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 	// Here since we donot have any thing that is running, we are just simply saying
-	w.header().Set("Content-Type", "application/json")
+	w.Header().Set("Content-Type", "text/plain")
+	w.WriteHeader(http.StatusOK)
+	fmt.Fprintf(w, "status/healthy")
+
 }
 
 func main() {
 	// When ever a request comes to the path /hello the following function will be executed
 	http.HandleFunc("/hello", helloHandler)
 	http.HandleFunc("/health", healthHandler)
-	http.ListenAndServe(":8000", nil)
+
+	fmt.Println("Starting server on port 8000")
+
+	err := http.ListenAndServe(":8000", nil)
+
+	if err != nil {
+		fmt.Println("Server error:", err)
+	}
 }
