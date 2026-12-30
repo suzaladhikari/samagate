@@ -25,6 +25,9 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // Handling the health
+func helloHandler(w http.ResponseWriter, r *http.Request) {
+
+}
 
 func main() {
 	// When ever a request comes to the path /hello the following function will be executed
