@@ -24,8 +24,11 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "Hello, %s!", name)           // And this was the response
 }
 
+// Handling the health
+
 func main() {
 	// When ever a request comes to the path /hello the following function will be executed
 	http.HandleFunc("/hello", helloHandler)
+	http.HandleFunc("/health", healthHandler)
 	http.ListenAndServe(":8000", nil)
 }
