@@ -12,13 +12,20 @@ import (
 // Host: localhost, port: :8000
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
-	// Here r contains everything that the client sends
+	// It contains all the information of what the user is sending to the server
 	name := r.URL.Query().Get("name") // From the client send information we are parsing the name
 	if name == "" {
 		name = "World" //If no name is provided then we suse World
 	}
+
 	// 2. Now we write down the header and send back the response
 	w.Header().Set("Content-Type", "text/plain") // This is the type of information we will be sending back
 	w.WriteHeader(http.StatusOK)                 // The request was accepted
 	fmt.Fprintf(w, "Hello, %s!", name)           // And this was the response
+}
+
+func main() {
+	// When ever a request comes to the path /hello the following function will be executed
+	http.HandleFunc("/hello", helloHandler)
+	http.ListenAndServe(":8000", nil)
 }
