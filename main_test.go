@@ -8,7 +8,7 @@ import (
 
 func TestrequestHandler(t *testing.T) {
 	// Creating the fake request
-	req := httptest.NewRequest(http.MethodGet, "/X-API-Key=''", nil) // Creating a fake request
+	req := httptest.NewRequest(http.MethodGet, "/generate'", nil) // Creating a fake request
 	rr := httptest.NewRecorder()
 	requestHandler(rr, req)
 
@@ -17,7 +17,8 @@ func TestrequestHandler(t *testing.T) {
 		t.Errorf("Expected 401, got %d", rr.Result().StatusCode)
 	}
 
-	req = httptest.NewRequest(http.MethodGet, "/X-API-Key='invalid123'", nil) // Creating a fake request with an invalid api
+	req = httptest.NewRequest(http.MethodGet, "/generate", nil) // Creating a fake request with an invalid api
+	rr = httptest.NewRecorder()                                 // Passing the url to the request handler
 	// Test 2: What if the api is not in the database
 	if rr.Result().StatusCode != http.StatusUnauthorized {
 		t.Errorf("Expected 401, got %d", rr.Result().StatusCode)
