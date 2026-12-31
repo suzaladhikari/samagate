@@ -8,8 +8,12 @@ import (
 
 func TestrequestHandler(t *testing.T) {
 	// Creating the fake request
-	req := httptest.NewRequest(http.MethodGet, "/X-API-Key=abc123", nil) // Creating a fake request
+	req := httptest.NewRequest(http.MethodGet, "/X-API-Key=''", nil) // Creating a fake request
 	rr := httptest.NewRecorder()
 	requestHandler(rr, req)
 
+	// Test 1: Checking if there is api or not
+	if rr.Result().StatusCode() != http.StatusUnauthorized {
+		t.Errorf("Expected 401, got %d", rr.Result().StatusCode)
+	}
 }
