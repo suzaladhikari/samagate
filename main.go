@@ -32,6 +32,8 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance)
 	}
 }
+
+// API Gateway
 func main() {
 
 	// 1. Authenticating the user's API
