@@ -7,19 +7,20 @@ import (
 
 // What infomration of each users will be stored
 type Details struct {
+	ApiKey        string
 	TokensBalance int
 }
 
 // Usersmap to store user information
 var usersMap = map[string]Details{
-	"user1": {TokensBalance: 1000},
-	"user2": {TokensBalance: 500},
-	"user3": {TokensBalance: 100},
+	"user1": {ApiKey: "abc123", TokensBalance: 1000},
+	"user2": {ApiKey: "peter123", TokensBalance: 500},
+	"user3": {ApiKey: "micheal123", TokensBalance: 100},
 }
 
 func requestHandler(w http.ResponseWriter, r *http.Request) {
 	// Checking if the requesting user is registered or not
-	name := r.URL.Query().Get("Name")
+	name := r.Header.Get("X-API-Key")
 	user, exists := usersMap[name]
 	// Using switch cases to implement the whole api authentication
 	switch {
