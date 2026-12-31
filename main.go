@@ -7,6 +7,15 @@ import (
 
 func requestHandler(w http.ResponseWriter, r *http.Request) {
 	// Checking if the requesting user is registered or not
+	name := r.URL.Query().Get["Name"]
+
+	// Using switch cases to implement the whole api authentication 
+	switch name{ 
+	case "":
+		http.Error(w, "Missing 'name' parameter", http.StatusBadRequest)
+	_, exists = usersMap[name]
+	case !exists:
+		http.Error(w, "You are not a registered user", http.StatusUnauthorized)
 }
 func main() {
 	// What infomration of each users will be stored
