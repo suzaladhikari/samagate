@@ -16,6 +16,8 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 	_, exists = usersMap[name]
 	case !exists:
 		http.Error(w, "You are not a registered user", http.StatusUnauthorized)
+	default:
+		fmt.Printf(w, "Succuessful %s had %d Tokens left", name, user.TokensBalance)
 }
 func main() {
 	// What infomration of each users will be stored
