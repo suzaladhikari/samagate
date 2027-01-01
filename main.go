@@ -37,7 +37,12 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Content must be application/json", http.StatusUnsupportedMediaType)
 		return
 	}
-	fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance)
+	// Checking if the given body has the valid prompt of the json or not
+	var payload struct {
+		Prompt string `json:"prompt"` // accept the prompt as the lower case
+	}
+
+	fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance) // Default
 
 }
 
