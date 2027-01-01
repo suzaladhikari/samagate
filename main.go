@@ -56,7 +56,7 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Prompt must be between 1 and 4000 characters", http.StatusBadRequest)
 		return
 	}
-	fmt.Fprintf(w, "Prompt Received: %s ", payload.Prompt)
+	fmt.Fprintf(w, " Prompt Received: %s ", payload.Prompt)
 
 }
 
