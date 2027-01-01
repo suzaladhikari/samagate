@@ -35,4 +35,11 @@ func TestRequestHandler(t *testing.T) {
 	if rr.Result().StatusCode != http.StatusUnsupportedMediaType {
 		t.Errorf("Expected 415, got %d", rr.Result().StatusCode)
 	}
+
+	// Content of the body checking
+	req = httptest.NewRequest(http.MethodPost, "/generate", nil)
+	req.Header.Set("X-API-Key", "abc123")              // Valid api key
+	req.Header.Set("Content-Type", "application/json") // Valid json file
+	rr = httptest.NewRecorder()
+
 }
