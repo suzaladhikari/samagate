@@ -26,11 +26,13 @@ func TestRequestHandler(t *testing.T) {
 		t.Errorf("Expected 401, got %d", rr.Result().StatusCode)
 	}
 
-	// Media type error checking 
-	req = httptest.NewRequest(http.MethodGet, "/generate", nil)
-	req.Header.Set("X-API-Key", "abc123") // Valid api key 
-	req.Header.Set("Media-Type", "plain/text") // Giving the wrong media type 
-	rr = httptest.NewRecorder() 
+	// Media type error checking
+	req = httptest.NewRequest(http.MethodPost, "/generate", nil)
+	req.Header.Set("X-API-Key", "abc123")        // Valid api key
+	req.Header.Set("Content-Type", "text/plain") // Giving the wrong media type
+	rr = httptest.NewRecorder()
 	requestHandler(rr, req)
-	if rr.Result().StatusCode != http.StatusUnsupportedMediaType
+	if rr.Result().StatusCode != http.StatusUnsupportedMediaType {
+		t.Errorf("Expected 415, got %d", rr.Result().StatusCode)
+	}
 }
