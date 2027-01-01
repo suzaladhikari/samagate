@@ -52,8 +52,9 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Checking if the length of the given body is within the range, the range can differ
 	userPrompt := payload.Prompt // This has the information of the prompt of the http.Request
-	if len(userPrompt) == 0 || len(userPrompt) < 4000 {
+	if len(userPrompt) == 0 || len(userPrompt) > 4000 {
 		http.Error(w, "Prompt must be between 1 and 4000 characters", http.StatusBadRequest)
+		return
 	}
 	fmt.Fprintf(w, "Prompt Received: %s ", payload.Prompt)
 
