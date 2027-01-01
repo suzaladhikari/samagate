@@ -31,6 +31,12 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 	default:
 		fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance)
 	}
+
+	// Check 2: If the given request is valid or not
+	switch {
+	case r.Method != http.MethodPost:
+		http.Error(w, "")
+	}
 }
 
 // API Gateway
