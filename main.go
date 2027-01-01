@@ -48,6 +48,7 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 	err := json.NewDecoder(r.Body).Decode(&payload)
 	if err != nil {
 		http.Error(w, "Invalid JSON type", http.StatusBadRequest)
+		return
 	}
 
 	// Checking if the length of the given body is within the range, the range can differ

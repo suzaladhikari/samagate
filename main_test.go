@@ -1,6 +1,7 @@
 package main
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -38,20 +39,20 @@ func TestRequestHandler(t *testing.T) {
 	}
 
 	// Content of the body checking, creating a http rquest with valid api key, valid content type
-	// All the checks: 
+	// All the checks:
 	badBodes := []io.Reader{
-		nil, 
-		strings.NewReader(`{broken json}`), // Broken Json check 
-		strings.NewReader(`{"prompt": ""}`), // No Prompt check 
-		strings.NewReader(`{"prompt": "` + strings.Repeat("a", 4001) + `"}`) // Exceeding prompt limit count 
+		nil,
+		strings.NewReader(`{broken json}`),  // Broken Json check
+		strings.NewReader(`{"prompt": ""}`), // No Prompt check
+		strings.NewReader(`{"prompt": "` + strings.Repeat("a", 4001) + `"}`), // Exceeding prompt limit count
 
 	}
 	for _, body := range badBodes {
 		req = httptest.NewRequest(http.MethodPost, "/generate", body)
 		req.Header.Set("X-API-Key", "abc123")              // Valid api key
 		req.Header.Set("Content-Type", "application/json") // Valid json file
-		rr = httptest.NewRecorder()
-		requestHandler(rr,req)
+		rr := httptest.NewRecorder()
+		requestHandler(rr, req)
 		if rr.Result().StatusCode != http.StatusBadRequest {
 			t.Errorf("Expected 400, got %d", rr.Result().StatusCode)
 		}
