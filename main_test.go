@@ -8,7 +8,7 @@ import (
 
 func TestRequestHandler(t *testing.T) {
 	// Creating the fake request
-	req := httptest.NewRequest(http.MethodGet, "/generate'", nil) // Creating a fake request
+	req := httptest.NewRequest(http.MethodPost, "/generate'", nil) // Creating a fake request
 	rr := httptest.NewRecorder()
 	requestHandler(rr, req)
 
@@ -17,7 +17,7 @@ func TestRequestHandler(t *testing.T) {
 		t.Errorf("Expected 401, got %d", rr.Result().StatusCode)
 	}
 
-	req = httptest.NewRequest(http.MethodGet, "/generate", nil) // Creating a fake request with an invalid api
+	req = httptest.NewRequest(http.MethodPost, "/generate", nil) // Creating a fake request with an invalid api
 	req.Header.Set("X-API-Key", "invalid123")
 	rr = httptest.NewRecorder() // Passing the url to the request handler
 	requestHandler(rr, req)
