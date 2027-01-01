@@ -49,6 +49,12 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid JSON type", http.StatusBadRequest)
 	}
 
+	// Checking if the length of the given body is within the range, the range can differ
+	userPrompt := payload.Prompt // This has the information of the prompt of the http.Request
+	if len(userPrompt) == 0 || len(userPrompt) < 4000 {
+
+	}
+
 	fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance) // Default
 
 }
