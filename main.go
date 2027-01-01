@@ -38,6 +38,7 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Content must be application/json", http.StatusUnsupportedMediaType)
 		return
 	}
+	fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance) // Default
 	// Checking if the given body has the valid prompt of the json or not
 	var payload struct {
 		Prompt string `json:"prompt"` // accept the prompt as the lower case
@@ -52,10 +53,9 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 	// Checking if the length of the given body is within the range, the range can differ
 	userPrompt := payload.Prompt // This has the information of the prompt of the http.Request
 	if len(userPrompt) == 0 || len(userPrompt) < 4000 {
-
+		http.Error(w, "Prompt must be between 1 and 4000 characters", http.StatusBadRequest)
 	}
-
-	fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance) // Default
+	fmt.Fprintf(w, "Prompt Received: %s ", payload.Prompt)
 
 }
 
