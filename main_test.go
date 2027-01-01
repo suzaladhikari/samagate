@@ -25,4 +25,12 @@ func TestRequestHandler(t *testing.T) {
 	if rr.Result().StatusCode != http.StatusUnauthorized {
 		t.Errorf("Expected 401, got %d", rr.Result().StatusCode)
 	}
+
+	// Media type error checking 
+	req = httptest.NewRequest(http.MethodGet, "/generate", nil)
+	req.Header.Set("X-API-Key", "abc123") // Valid api key 
+	req.Header.Set("Media-Type", "plain/text") // Giving the wrong media type 
+	rr = httptest.NewRecorder() 
+	requestHandler(rr, req)
+	if rr.Result().StatusCode != http.StatusUnsupportedMediaType
 }
