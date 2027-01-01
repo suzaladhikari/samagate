@@ -29,17 +29,15 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Missing API", http.StatusUnauthorized)
 	case !exists:
 		http.Error(w, "You are not a registered user", http.StatusUnauthorized)
-
-		// Check: Content Type validation: It must be applicaiton/json so that the go handler does not waste time or fail parsing the wrong format
-		contentType := r.Header.Get("Content-Type")
-		mediaType, _, error := mime.ParseMediaType(contentType) // Getting the parsed information about the Header
-		if error != nil || mediaType != "application/json" {    // Here error is checked because it checks if there occured any error while parsing, and mediaType application/json means the type of format we want the media type to be
-			http.Error(w, "Content must be application/json", http.StatusUnsupportedMediaType)
-			return
-		}
-	default:
-		fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance)
 	}
+	// Check: Content Type validation: It must be applicaiton/json so that the go handler does not waste time or fail parsing the wrong format
+	contentType := r.Header.Get("Content-Type")
+	mediaType, _, error := mime.ParseMediaType(contentType) // Getting the parsed information about the Header
+	if error != nil || mediaType != "application/json" {    // Here error is checked because it checks if there occured any error while parsing, and mediaType application/json means the type of format we want the media type to be
+		http.Error(w, "Content must be application/json", http.StatusUnsupportedMediaType)
+		return
+	}
+	fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance)
 
 }
 
