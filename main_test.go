@@ -36,10 +36,13 @@ func TestRequestHandler(t *testing.T) {
 		t.Errorf("Expected 415, got %d", rr.Result().StatusCode)
 	}
 
-	// Content of the body checking
+	// Content of the body checking, creating a http rquest with valid api key, valid content type
+
 	req = httptest.NewRequest(http.MethodPost, "/generate", nil)
 	req.Header.Set("X-API-Key", "abc123")              // Valid api key
 	req.Header.Set("Content-Type", "application/json") // Valid json file
 	rr = httptest.NewRecorder()
-
+	if rr.Result().StatusCode != http.StatusBadRequest {
+		t.Errorf("Expected 400, got %d", rr.Result().StatusCode)
+	}
 }
