@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"mime" // It is the library that takes the messay raw haeder string and splits into three clean pieces mentioned below
 	"net/http"
@@ -40,6 +41,12 @@ func requestHandler(w http.ResponseWriter, r *http.Request) {
 	// Checking if the given body has the valid prompt of the json or not
 	var payload struct {
 		Prompt string `json:"prompt"` // accept the prompt as the lower case
+	}
+
+	// Decoding the body
+	err := json.NewDecoder(r.Body).Decode(&payload)
+	if err != nil {
+		http.Error(w, "Invalid JSON type", http.StatusBadRequest)
 	}
 
 	fmt.Fprintf(w, "Succuessful %s had %d Tokens left", user.name, user.TokensBalance) // Default
